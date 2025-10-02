@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vaccination Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Vaccination Tracker</h1>
+    <a href="{{ url_for('add_patient') }}">+ Add Patient</a>
+    <ul>
+        {% for p in patients %}
+            <li>
+                {{ p.name }} (DOB: {{ p.dob }})
+                <a href="{{ url_for('view_records', patient_id=p._id) }}">View Records</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

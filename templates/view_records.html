@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vaccine Records</title>
+</head>
+<body>
+    <h2>Vaccination Records for {{ patient.name }}</h2>
+    <ul>
+        {% for v in patient.vaccines %}
+            <li>{{ v.name }} - {{ v.date }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('add_vaccine', patient_id=patient._id) }}">+ Add Vaccine</a>
+</body>
+</html>
